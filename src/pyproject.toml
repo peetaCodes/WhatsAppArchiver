@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "warchiver"
-version = "0.0.2a1"
-description = "Fully-local WhatsApp DB backup archiver and exporter"
+version = "0.0.1"
+description = "Local-first WhatsApp Android backup decryptor, SQLite inspector and CSV exporter"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "GPL-2.0"
@@ -31,8 +31,8 @@ decrypt = ["wa-crypt-tools>=0.1.0"]
 test = ["pytest>=8"]
 
 [project.scripts]
-wa-archiver = "wa_archiver.cli:main"
+wa-archiver = "warchiver.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["wa_archiver*"]
+include = ["warchiver*"]
