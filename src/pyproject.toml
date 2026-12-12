@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warchiver"
+version = "0.0.2a1"
+description = "Fully-local WhatsApp DB backup archiver and exporter"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "peetaCodes", email = "peetaCodes@protonmail.com"}]
+dependencies = ["tzdata"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+
+  "Intended Audience :: Hobbyist :: Archivers :: Scrapers",
+  "Topic :: Whatsapp :: Archiving :: Message Archiving",
+
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+
+[project.optional-dependencies]
+decrypt = ["wa-crypt-tools>=0.1.0"]
+test = ["pytest>=8"]
+
+[project.scripts]
+wa-archiver = "wa_archiver.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["wa_archiver*"]
